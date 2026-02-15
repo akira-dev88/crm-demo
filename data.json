@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "admin123",
+      "name": "Admin User",
+      "email": "admin@crm.com",
+      "password": "YWRtaW4xMjM=",
+      "role": "admin",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "status": "active"
+    },
+    {
+      "id": "mlnd3wfixg0bxyelip",
+      "name": "test",
+      "email": "test@email.com",
+      "password": "YWRtaW4xMjM=",
+      "role": "user",
+      "createdAt": "2026-02-15T06:26:18.222Z",
+      "status": "active"
+    }
+  ],
+  "currentUser": null,
+  "sessions": [
+    {
+      "userId": "mlnd3wfixg0bxyelip",
+      "loginTime": "2026-02-15T06:26:43.692Z",
+      "sessionId": "mlnd4g30fhszy0o3azr",
+      "logoutTime": "2026-02-15T06:26:49.652Z"
+    }
+  ]
+}
