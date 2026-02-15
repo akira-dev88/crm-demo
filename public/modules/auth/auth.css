@@ -1,0 +1,63 @@
+/* Additional styles specific to auth module */
+.auth-container {
+    animation: slideIn 0.5s ease;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.tab.active {
+    color: #667eea;
+    border-bottom: 2px solid #667eea;
+    margin-bottom: -2px;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Demo credentials info */
+.demo-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.demo-info p {
+    color: #4a5568;
+    margin-bottom: 5px;
+}
+
+.demo-info code {
+    background: #edf2f7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #667eea;
+}

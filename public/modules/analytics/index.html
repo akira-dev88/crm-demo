@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM - Analytics & Reports</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+    <nav class="module-nav">
+        <div class="nav-brand">
+            <h2>CRM<span>Tool</span></h2>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/modules/auth/">Auth</a>
+            <a href="/modules/customers/">Customers</a>
+            <a href="/modules/sales/">Sales</a>
+            <a href="/modules/analytics/" class="active">Analytics</a>
+            <a href="/modules/admin/">Admin</a>
+        </div>
+        <div class="user-info" id="userInfo">
+            <span id="userName"></span>
+            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="module-header">
+            <h1>Analytics & Reports</h1>
+        </div>
+
+        <div class="coming-soon">
+            <div class="coming-soon-icon">📊</div>
+            <h2>Analytics Module Coming Soon</h2>
+            <p>This module is under development. Check back later for analytics features including:</p>
+            <ul>
+                <li>Customer analytics dashboard</li>
+                <li>Sales performance reports</li>
+                <li>Revenue forecasting</li>
+                <li>Customer segmentation</li>
+                <li>Custom report builder</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>

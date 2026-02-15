@@ -19,13 +19,24 @@
       "status": "active"
     }
   ],
-  "currentUser": null,
+  "currentUser": {
+    "id": "mlnd3wfixg0bxyelip",
+    "name": "test",
+    "email": "test@email.com",
+    "role": "user",
+    "loginTime": "2026-02-15T06:44:05.752Z"
+  },
   "sessions": [
     {
       "userId": "mlnd3wfixg0bxyelip",
       "loginTime": "2026-02-15T06:26:43.692Z",
       "sessionId": "mlnd4g30fhszy0o3azr",
       "logoutTime": "2026-02-15T06:26:49.652Z"
+    },
+    {
+      "userId": "mlnd3wfixg0bxyelip",
+      "loginTime": "2026-02-15T06:44:05.752Z",
+      "sessionId": "mlndqs54irc26qw540m"
     }
   ]
 }

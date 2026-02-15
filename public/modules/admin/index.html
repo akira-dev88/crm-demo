@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM - Admin Module</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <nav class="module-nav">
+        <div class="nav-brand">
+            <h2>CRM<span>Tool</span></h2>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/modules/auth/">Auth</a>
+            <a href="/modules/customers/">Customers</a>
+            <a href="/modules/sales/">Sales</a>
+            <a href="/modules/analytics/">Analytics</a>
+            <a href="/modules/admin/" class="active">Admin</a>
+        </div>
+        <div class="user-info" id="userInfo">
+            <span id="userName"></span>
+            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="module-header">
+            <h1>Admin Module</h1>
+        </div>
+
+        <div class="coming-soon">
+            <div class="coming-soon-icon">⚙️</div>
+            <h2>Admin Module Coming Soon</h2>
+            <p>This module is under development. Check back later for admin features including:</p>
+            <ul>
+                <li>User management</li>
+                <li>Role-based permissions</li>
+                <li>System settings</li>
+                <li>Audit logs</li>
+                <li>Data backup & restore</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

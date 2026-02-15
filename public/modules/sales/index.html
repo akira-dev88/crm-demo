@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM - Sales Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="sales.css">
+</head>
+<body>
+    <nav class="module-nav">
+        <div class="nav-brand">
+            <h2>CRM<span>Tool</span></h2>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/modules/auth/">Auth</a>
+            <a href="/modules/customers/">Customers</a>
+            <a href="/modules/sales/" class="active">Sales</a>
+            <a href="/modules/analytics/">Analytics</a>
+            <a href="/modules/admin/">Admin</a>
+        </div>
+        <div class="user-info" id="userInfo">
+            <span id="userName"></span>
+            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="module-header">
+            <h1>Sales Management</h1>
+            <button class="btn btn-success" onclick="showMessage()">+ New Sale</button>
+        </div>
+
+        <div class="coming-soon">
+            <div class="coming-soon-icon">💰</div>
+            <h2>Sales Module Coming Soon</h2>
+            <p>This module is under development. Check back later for sales management features including:</p>
+            <ul>
+                <li>Sales pipeline management</li>
+                <li>Opportunity tracking</li>
+                <li>Quote generation</li>
+                <li>Invoice management</li>
+                <li>Sales forecasting</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="sales.js"></script>
+</body>
+</html>

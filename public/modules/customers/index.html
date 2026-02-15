@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM - Customer Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="customers.css">
+</head>
+<body>
+    <nav class="module-nav">
+        <div class="nav-brand">
+            <h2>CRM<span>Tool</span></h2>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/modules/auth/">Auth</a>
+            <a href="/modules/customers/" class="active">Customers</a>
+            <a href="/modules/sales/">Sales</a>
+            <a href="/modules/analytics/">Analytics</a>
+            <a href="/modules/admin/">Admin</a>
+        </div>
+        <div class="user-info" id="userInfo">
+            <span id="userName"></span>
+            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="module-header">
+            <h1>Customer Management</h1>
+            <button class="btn btn-success" onclick="openCustomerModal()">+ Add Customer</button>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-box">
+                <input type="text" id="customerSearch" placeholder="Search customers..." class="search-input">
+            </div>
+            <div class="filter-controls">
+                <select id="typeFilter" class="filter-select">
+                    <option value="">All Types</option>
+                    <option value="regular">Regular</option>
+                    <option value="vip">VIP</option>
+                    <option value="premium">Premium</option>
+                </select>
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="customersTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Company</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Last Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="customersTableBody">
+                    <tr>
+                        <td colspan="8" class="loading">Loading customers...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal" id="customerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Customer</h3>
+                <span class="close-btn" onclick="closeCustomerModal()">&times;</span>
+            </div>
+            
+            <form id="customerForm" onsubmit="event.preventDefault(); saveCustomer();">
+                <input type="hidden" id="customerId">
+                
+                <div class="form-group">
+                    <label for="customerName">Name *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email *</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone</label>
+                    <input type="tel" id="customerPhone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerCompany">Company</label>
+                    <input type="text" id="customerCompany">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Address</label>
+                    <textarea id="customerAddress" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="customerType">Type</label>
+                        <select id="customerType">
+                            <option value="regular">Regular</option>
+                            <option value="vip">VIP</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="customerStatus">Status</label>
+                        <select id="customerStatus">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerNotes">Notes</label>
+                    <textarea id="customerNotes" rows="3"></textarea>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCustomerModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveCustomer()">Save Customer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="customers.js"></script>
+</body>
+</html>
