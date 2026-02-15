@@ -19,12 +19,112 @@
       "status": "active"
     }
   ],
+  "roles": [
+    {
+      "id": "role1",
+      "name": "Admin",
+      "description": "Full system access",
+      "permissions": [
+        "customers",
+        "sales",
+        "analytics",
+        "admin",
+        "export",
+        "import"
+      ]
+    },
+    {
+      "id": "role2",
+      "name": "Manager",
+      "description": "Can manage teams and view reports",
+      "permissions": [
+        "customers",
+        "sales",
+        "analytics",
+        "export"
+      ]
+    },
+    {
+      "id": "role3",
+      "name": "User",
+      "description": "Standard user access",
+      "permissions": [
+        "customers",
+        "sales"
+      ]
+    },
+    {
+      "id": "role4",
+      "name": "Viewer",
+      "description": "Read-only access",
+      "permissions": [
+        "customers"
+      ]
+    }
+  ],
+  "auditLogs": [],
+  "systemSettings": {
+    "companyName": "CRM Platform",
+    "systemEmail": "admin@crmplatform.com",
+    "timezone": "UTC",
+    "dateFormat": "MM/DD/YYYY",
+    "passwordPolicy": "medium",
+    "sessionTimeout": 30,
+    "maxLoginAttempts": 5,
+    "twoFactorAuth": false,
+    "smtpHost": "smtp.gmail.com",
+    "smtpPort": 587,
+    "apiRateLimit": 100,
+    "apiLogging": true,
+    "auditLogRetention": 90,
+    "backupRetention": 30
+  },
+  "customers": [
+    {
+      "id": "cust1",
+      "name": "John Doe",
+      "email": "john@example.com",
+      "phone": "+1234567890",
+      "company": "ABC Corp",
+      "address": "123 Main St",
+      "status": "active",
+      "type": "vip",
+      "notes": "",
+      "createdAt": "2024-01-15T10:30:00.000Z",
+      "createdBy": "admin123",
+      "lastContact": "2024-01-20T14:30:00.000Z"
+    },
+    {
+      "id": "cust2",
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "phone": "+1987654321",
+      "company": "XYZ Ltd",
+      "address": "456 Oak Ave",
+      "status": "active",
+      "type": "regular",
+      "notes": "",
+      "createdAt": "2024-01-10T09:15:00.000Z",
+      "createdBy": "admin123",
+      "lastContact": "2024-01-19T11:00:00.000Z"
+    }
+  ],
+  "opportunities": [],
+  "quotes": [],
+  "invoices": [],
+  "analytics": {
+    "revenue": [],
+    "acquisition": [],
+    "pipeline": [],
+    "products": [],
+    "activities": []
+  },
   "currentUser": {
-    "id": "mlnd3wfixg0bxyelip",
-    "name": "test",
-    "email": "test@email.com",
-    "role": "user",
-    "loginTime": "2026-02-15T06:44:05.752Z"
+    "id": "admin123",
+    "name": "Admin User",
+    "email": "admin@crm.com",
+    "role": "admin",
+    "loginTime": "2026-02-15T07:51:45.040Z"
   },
   "sessions": [
     {
@@ -37,6 +137,17 @@
       "userId": "mlnd3wfixg0bxyelip",
       "loginTime": "2026-02-15T06:44:05.752Z",
       "sessionId": "mlndqs54irc26qw540m"
+    },
+    {
+      "userId": "mlnd3wfixg0bxyelip",
+      "loginTime": "2026-02-15T06:52:32.638Z",
+      "sessionId": "mlne1n9a6a3dqy5q4h3",
+      "logoutTime": "2026-02-15T07:51:10.683Z"
+    },
+    {
+      "userId": "admin123",
+      "loginTime": "2026-02-15T07:51:45.040Z",
+      "sessionId": "mlng5sb4nczm4v5obgq"
     }
   ]
 }

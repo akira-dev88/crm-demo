@@ -3,48 +3,709 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM - Sales Management</title>
+    <title>CRM Platform - Sales Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="sales.css">
 </head>
 <body>
-    <nav class="module-nav">
-        <div class="nav-brand">
-            <h2>CRM<span>Tool</span></h2>
-        </div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/modules/auth/">Auth</a>
-            <a href="/modules/customers/">Customers</a>
-            <a href="/modules/sales/" class="active">Sales</a>
-            <a href="/modules/analytics/">Analytics</a>
-            <a href="/modules/admin/">Admin</a>
-        </div>
-        <div class="user-info" id="userInfo">
-            <span id="userName"></span>
-            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9L12 3L21 9V18C21 18.5304 20.7893 19.0391 20.4142 19.4142C20.0391 19.7893 19.5304 20 19 20H5C4.46957 20 3.96086 19.7893 3.58579 19.4142C3.21071 19.0391 3 18.5304 3 18V9Z" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 20V12H15V20" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>CRM Platform</span>
+                </div>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="/modules/customers/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Customers</span>
+                    </a>
+                    <a href="/modules/sales/" class="nav-link active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="M7 8h10M7 12h10M7 16h6"></path>
+                        </svg>
+                        <span>Sales</span>
+                    </a>
+                    <a href="/modules/analytics/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2"></path>
+                            <circle cx="12" cy="16" r="5"></circle>
+                            <path d="M12 11v5"></path>
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="/modules/admin/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                        </svg>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu" id="userMenu">
+                    <span class="user-name" id="userName"></span>
+                    <div class="user-avatar">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="16" fill="#667eea" fill-opacity="0.1"/>
+                            <path d="M16 16C18.7614 16 21 13.7614 21 11C21 8.23858 18.7614 6 16 6C13.2386 6 11 8.23858 11 11C11 13.7614 13.2386 16 16 16Z" fill="#667eea"/>
+                            <path d="M24 24V22C24 19.2386 21.7614 17 19 17H13C10.2386 17 8 19.2386 8 22V24" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                            </svg>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="logout()" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <div class="dashboard-container">
-        <div class="module-header">
-            <h1>Sales Management</h1>
-            <button class="btn btn-success" onclick="showMessage()">+ New Sale</button>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-left">
+                <h1 class="page-title">Sales Management</h1>
+                <p class="page-subtitle">Track opportunities, manage pipeline, and close deals</p>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="openOpportunityModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New Opportunity
+                </button>
+                <button class="btn btn-secondary" onclick="exportSales()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export
+                </button>
+            </div>
         </div>
 
-        <div class="coming-soon">
-            <div class="coming-soon-icon">💰</div>
-            <h2>Sales Module Coming Soon</h2>
-            <p>This module is under development. Check back later for sales management features including:</p>
-            <ul>
-                <li>Sales pipeline management</li>
-                <li>Opportunity tracking</li>
-                <li>Quote generation</li>
-                <li>Invoice management</li>
-                <li>Sales forecasting</li>
-            </ul>
+        <!-- Sales Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Opportunities</span>
+                    <span class="stat-value" id="totalOpportunities">0</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+8%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Pipeline Value</span>
+                    <span class="stat-value" id="pipelineValue">$0</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+15%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="8" width="20" height="14" rx="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Won Deals</span>
+                    <span class="stat-value" id="wonDeals">0</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+23%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Conversion Rate</span>
+                    <span class="stat-value" id="conversionRate">0%</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="sales-tabs">
+            <button class="sales-tab active" onclick="switchSalesTab('pipeline')" id="pipelineTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                Pipeline View
+            </button>
+            <button class="sales-tab" onclick="switchSalesTab('opportunities')" id="opportunitiesTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+                Opportunities
+            </button>
+            <button class="sales-tab" onclick="switchSalesTab('quotes')" id="quotesTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Quotes
+            </button>
+            <button class="sales-tab" onclick="switchSalesTab('invoices')" id="invoicesTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <line x1="8" y1="10" x2="16" y2="10"></line>
+                    <line x1="8" y1="14" x2="12" y2="14"></line>
+                </svg>
+                Invoices
+            </button>
+        </div>
+
+        <!-- Pipeline View -->
+        <div id="pipelineView" class="tab-content active">
+            <div class="pipeline-header">
+                <div class="pipeline-filters">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="pipelineSearch" class="search-input" placeholder="Search deals...">
+                    </div>
+                    <select id="pipelineOwner" class="filter-select">
+                        <option value="">All Owners</option>
+                        <option value="me">My Deals</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="refreshPipeline()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6"></path>
+                        <path d="M1 20v-6h6"></path>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="pipeline-board" id="pipelineBoard">
+                <!-- Pipeline columns will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Opportunities List View -->
+        <div id="opportunitiesView" class="tab-content">
+            <div class="list-header">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="opportunitySearch" class="search-input" placeholder="Search opportunities...">
+                </div>
+                <div class="filter-group">
+                    <select id="stageFilter" class="filter-select">
+                        <option value="">All Stages</option>
+                        <option value="lead">Lead</option>
+                        <option value="qualified">Qualified</option>
+                        <option value="proposal">Proposal</option>
+                        <option value="negotiation">Negotiation</option>
+                        <option value="closed-won">Closed Won</option>
+                        <option value="closed-lost">Closed Lost</option>
+                    </select>
+                    <select id="probabilityFilter" class="filter-select">
+                        <option value="">All Probabilities</option>
+                        <option value="high">High (>70%)</option>
+                        <option value="medium">Medium (30-70%)</option>
+                        <option value="low">Low (<30%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="opportunities-table">
+                    <thead>
+                        <tr>
+                            <th>Opportunity</th>
+                            <th>Customer</th>
+                            <th>Value</th>
+                            <th>Stage</th>
+                            <th>Probability</th>
+                            <th>Expected Close</th>
+                            <th>Owner</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="opportunitiesTableBody">
+                        <tr>
+                            <td colspan="8" class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Loading opportunities...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quotes View -->
+        <div id="quotesView" class="tab-content">
+            <div class="list-header">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="quoteSearch" class="search-input" placeholder="Search quotes...">
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openQuoteModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New Quote
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="quotes-table">
+                    <thead>
+                        <tr>
+                            <th>Quote #</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Valid Until</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotesTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Loading quotes...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Invoices View -->
+        <div id="invoicesView" class="tab-content">
+            <div class="list-header">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="invoiceSearch" class="search-input" placeholder="Search invoices...">
+                </div>
+                <select id="invoiceStatusFilter" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="draft">Draft</option>
+                    <option value="sent">Sent</option>
+                    <option value="paid">Paid</option>
+                    <option value="overdue">Overdue</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="invoices-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Loading invoices...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Opportunity Modal -->
+    <div class="modal" id="opportunityModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title" id="opportunityModalTitle">New Opportunity</h3>
+                <button class="modal-close" onclick="closeOpportunityModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="opportunityForm" onsubmit="event.preventDefault(); saveOpportunity();">
+                <input type="hidden" id="opportunityId">
+                
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h4 class="section-title">Opportunity Details</h4>
+                        <div class="form-group">
+                            <label for="opportunityName">Opportunity Name <span class="required">*</span></label>
+                            <input type="text" id="opportunityName" placeholder="e.g., New Software License Deal" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerId">Customer <span class="required">*</span></label>
+                                <select id="customerId" required>
+                                    <option value="">Select customer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="opportunityValue">Value ($) <span class="required">*</span></label>
+                                <input type="number" id="opportunityValue" placeholder="10000" min="0" step="1000" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="opportunityStage">Stage</label>
+                                <select id="opportunityStage">
+                                    <option value="lead">Lead</option>
+                                    <option value="qualified">Qualified</option>
+                                    <option value="proposal">Proposal</option>
+                                    <option value="negotiation">Negotiation</option>
+                                    <option value="closed-won">Closed Won</option>
+                                    <option value="closed-lost">Closed Lost</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="opportunityProbability">Probability (%)</label>
+                                <input type="number" id="opportunityProbability" min="0" max="100" value="50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Timeline</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expectedCloseDate">Expected Close Date</label>
+                                <input type="date" id="expectedCloseDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="opportunityOwner">Owner</label>
+                                <select id="opportunityOwner">
+                                    <option value="me">Me</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Additional Information</h4>
+                        <div class="form-group">
+                            <label for="opportunityNotes">Notes</label>
+                            <textarea id="opportunityNotes" rows="4" placeholder="Add notes about this opportunity..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nextStep">Next Step</label>
+                            <input type="text" id="nextStep" placeholder="e.g., Schedule demo, Send proposal">
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeOpportunityModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveOpportunity()" id="saveOpportunityBtn">Save Opportunity</button>
+            </div>
         </div>
     </div>
+
+    <!-- Quote Modal -->
+    <div class="modal" id="quoteModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Quote</h3>
+                <button class="modal-close" onclick="closeQuoteModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="quoteForm" onsubmit="event.preventDefault(); saveQuote();">
+                <div class="form-grid">
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quoteCustomer">Customer <span class="required">*</span></label>
+                                <select id="quoteCustomer" required>
+                                    <option value="">Select customer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quoteOpportunity">Opportunity</label>
+                                <select id="quoteOpportunity">
+                                    <option value="">Link to opportunity (optional)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quoteValidUntil">Valid Until</label>
+                                <input type="date" id="quoteValidUntil">
+                            </div>
+                            <div class="form-group">
+                                <label for="quoteStatus">Status</label>
+                                <select id="quoteStatus">
+                                    <option value="draft">Draft</option>
+                                    <option value="sent">Sent</option>
+                                    <option value="accepted">Accepted</option>
+                                    <option value="rejected">Rejected</option>
+                                    <option value="expired">Expired</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Line Items</h4>
+                        <div class="line-items" id="lineItems">
+                            <!-- Line items will be added here -->
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="addLineItem()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Line Item
+                        </button>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="quote-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="quoteSubtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (10%):</span>
+                                <span id="quoteTax">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="quoteTotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="quoteNotes">Notes</label>
+                            <textarea id="quoteNotes" rows="3" placeholder="Terms and conditions, payment terms, etc."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeQuoteModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveQuote()">Create Quote</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Invoice</h3>
+                <button class="modal-close" onclick="closeInvoiceModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="invoiceForm" onsubmit="event.preventDefault(); saveInvoice();">
+                <div class="form-grid">
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="invoiceCustomer">Customer <span class="required">*</span></label>
+                                <select id="invoiceCustomer" required>
+                                    <option value="">Select customer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="invoiceQuote">Quote</label>
+                                <select id="invoiceQuote">
+                                    <option value="">Generate from quote (optional)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="invoiceIssueDate">Issue Date</label>
+                                <input type="date" id="invoiceIssueDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="invoiceDueDate">Due Date</label>
+                                <input type="date" id="invoiceDueDate">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="invoiceStatus">Status</label>
+                                <select id="invoiceStatus">
+                                    <option value="draft">Draft</option>
+                                    <option value="sent">Sent</option>
+                                    <option value="paid">Paid</option>
+                                    <option value="overdue">Overdue</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeInvoiceModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveInvoice()">Create Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e53e3e" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+                <p class="delete-message">Are you sure you want to delete this item?</p>
+                <p class="delete-warning">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
 
     <script src="/js/utils.js"></script>
     <script src="sales.js"></script>

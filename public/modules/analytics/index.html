@@ -3,47 +3,636 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM - Analytics & Reports</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <title>CRM Platform - Analytics & Reports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="analytics.css">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Moment.js for date handling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
 </head>
 <body>
-    <nav class="module-nav">
-        <div class="nav-brand">
-            <h2>CRM<span>Tool</span></h2>
-        </div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/modules/auth/">Auth</a>
-            <a href="/modules/customers/">Customers</a>
-            <a href="/modules/sales/">Sales</a>
-            <a href="/modules/analytics/" class="active">Analytics</a>
-            <a href="/modules/admin/">Admin</a>
-        </div>
-        <div class="user-info" id="userInfo">
-            <span id="userName"></span>
-            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9L12 3L21 9V18C21 18.5304 20.7893 19.0391 20.4142 19.4142C20.0391 19.7893 19.5304 20 19 20H5C4.46957 20 3.96086 19.7893 3.58579 19.4142C3.21071 19.0391 3 18.5304 3 18V9Z" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 20V12H15V20" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>CRM Platform</span>
+                </div>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="/modules/customers/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Customers</span>
+                    </a>
+                    <a href="/modules/sales/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="M7 8h10M7 12h10M7 16h6"></path>
+                        </svg>
+                        <span>Sales</span>
+                    </a>
+                    <a href="/modules/analytics/" class="nav-link active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2"></path>
+                            <circle cx="12" cy="16" r="5"></circle>
+                            <path d="M12 11v5"></path>
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="/modules/admin/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                        </svg>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu" id="userMenu">
+                    <span class="user-name" id="userName"></span>
+                    <div class="user-avatar">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="16" fill="#667eea" fill-opacity="0.1"/>
+                            <path d="M16 16C18.7614 16 21 13.7614 21 11C21 8.23858 18.7614 6 16 6C13.2386 6 11 8.23858 11 11C11 13.7614 13.2386 16 16 16Z" fill="#667eea"/>
+                            <path d="M24 24V22C24 19.2386 21.7614 17 19 17H13C10.2386 17 8 19.2386 8 22V24" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                            </svg>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="logout()" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <div class="dashboard-container">
-        <div class="module-header">
-            <h1>Analytics & Reports</h1>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-left">
+                <h1 class="page-title">Analytics & Reports</h1>
+                <p class="page-subtitle">Gain insights into your business performance</p>
+            </div>
+            <div class="header-right">
+                <div class="date-range-picker">
+                    <button class="date-range-btn active" onclick="setDateRange('today')">Today</button>
+                    <button class="date-range-btn" onclick="setDateRange('week')">This Week</button>
+                    <button class="date-range-btn" onclick="setDateRange('month')">This Month</button>
+                    <button class="date-range-btn" onclick="setDateRange('quarter')">This Quarter</button>
+                    <button class="date-range-btn" onclick="setDateRange('year')">This Year</button>
+                    <button class="date-range-btn custom" onclick="openCustomDateRange()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Custom
+                    </button>
+                </div>
+                <button class="btn btn-primary" onclick="exportReport()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export Report
+                </button>
+            </div>
         </div>
 
-        <div class="coming-soon">
-            <div class="coming-soon-icon">📊</div>
-            <h2>Analytics Module Coming Soon</h2>
-            <p>This module is under development. Check back later for analytics features including:</p>
-            <ul>
-                <li>Customer analytics dashboard</li>
-                <li>Sales performance reports</li>
-                <li>Revenue forecasting</li>
-                <li>Customer segmentation</li>
-                <li>Custom report builder</li>
-            </ul>
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon revenue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Total Revenue</span>
+                    <span class="kpi-value" id="totalRevenue">$0</span>
+                    <span class="kpi-trend up" id="revenueTrend">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        <span id="revenueTrendValue">+12.5%</span>
+                    </span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon customers">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">New Customers</span>
+                    <span class="kpi-value" id="newCustomers">0</span>
+                    <span class="kpi-trend up" id="customersTrend">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        <span id="customersTrendValue">+8.3%</span>
+                    </span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon conversion">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Conversion Rate</span>
+                    <span class="kpi-value" id="conversionRate">24.8%</span>
+                    <span class="kpi-trend up" id="conversionTrend">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        <span id="conversionTrendValue">+5.2%</span>
+                    </span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon satisfaction">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"></path>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Customer Satisfaction</span>
+                    <span class="kpi-value" id="customerSatisfaction">4.8/5</span>
+                    <span class="kpi-trend up" id="satisfactionTrend">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        <span id="satisfactionTrendValue">+0.3</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Tabs -->
+        <div class="analytics-tabs">
+            <button class="analytics-tab active" onclick="switchAnalyticsTab('overview')" id="overviewTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                Overview
+            </button>
+            <button class="analytics-tab" onclick="switchAnalyticsTab('sales')" id="salesTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Sales Analytics
+            </button>
+            <button class="analytics-tab" onclick="switchAnalyticsTab('customers')" id="customersTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Customer Analytics
+            </button>
+            <button class="analytics-tab" onclick="switchAnalyticsTab('products')" id="productsTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                Product Analytics
+            </button>
+            <button class="analytics-tab" onclick="switchAnalyticsTab('forecast')" id="forecastTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18"></path>
+                    <path d="M18 17V9"></path>
+                    <path d="M12 17V5"></path>
+                    <path d="M6 17v-3"></path>
+                </svg>
+                Forecast
+            </button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overviewTab" class="tab-content active">
+            <div class="charts-grid">
+                <!-- Revenue Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue Overview</h3>
+                        <div class="chart-actions">
+                            <select class="chart-select" onchange="updateRevenueChart(this.value)">
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly" selected>Monthly</option>
+                            </select>
+                            <button class="chart-action-btn" onclick="downloadChart('revenueChart')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sales Pipeline Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Sales Pipeline</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action-btn" onclick="downloadChart('pipelineChart')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pipelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Customer Acquisition Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Customer Acquisition</h3>
+                        <div class="chart-actions">
+                            <select class="chart-select" onchange="updateAcquisitionChart(this.value)">
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly" selected>Monthly</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="acquisitionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Products Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Top Products</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action-btn" onclick="downloadChart('productsChart')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="productsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-section">
+                <h3 class="section-title">Recent Activity</h3>
+                <div class="activity-timeline" id="activityTimeline">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Analytics Tab -->
+        <div id="salesTab" class="tab-content">
+            <div class="charts-grid">
+                <!-- Revenue by Stage -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue by Stage</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueByStageChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Win Rate Analysis -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Win Rate Analysis</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="winRateChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sales Cycle Length -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Sales Cycle Length</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesCycleChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Deal Size Distribution -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Deal Size Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dealSizeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Rep Performance -->
+            <div class="performance-section">
+                <h3 class="section-title">Sales Rep Performance</h3>
+                <div class="table-container">
+                    <table class="performance-table">
+                        <thead>
+                            <tr>
+                                <th>Sales Rep</th>
+                                <th>Deals Won</th>
+                                <th>Revenue</th>
+                                <th>Win Rate</th>
+                                <th>Avg. Deal Size</th>
+                                <th>Target</th>
+                                <th>Achieved</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesRepTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Analytics Tab -->
+        <div id="customersTab" class="tab-content">
+            <div class="charts-grid">
+                <!-- Customer Segmentation -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Customer Segmentation</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="segmentationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Customer Lifetime Value -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Customer Lifetime Value</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="clvChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Churn Rate -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Churn Rate</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="churnChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Customer Engagement -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Customer Engagement</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Customers -->
+            <div class="customers-section">
+                <h3 class="section-title">Top Customers by Revenue</h3>
+                <div class="table-container">
+                    <table class="customers-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Company</th>
+                                <th>Total Revenue</th>
+                                <th>Deals</th>
+                                <th>Last Deal</th>
+                                <th>LTV</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topCustomersTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Analytics Tab -->
+        <div id="productsTab" class="tab-content">
+            <div class="charts-grid">
+                <!-- Product Performance -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Product Performance</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="productPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Product Mix -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Product Mix</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="productMixChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Category Performance -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Category Performance</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Seasonal Trends -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Seasonal Trends</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="seasonalChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forecast Tab -->
+        <div id="forecastTab" class="tab-content">
+            <div class="forecast-controls">
+                <div class="forecast-period">
+                    <label>Forecast Period</label>
+                    <select id="forecastPeriod" onchange="updateForecast()">
+                        <option value="1">Next Month</option>
+                        <option value="3" selected>Next Quarter</option>
+                        <option value="6">Next 6 Months</option>
+                        <option value="12">Next Year</option>
+                    </select>
+                </div>
+                <div class="forecast-model">
+                    <label>Forecast Model</label>
+                    <select id="forecastModel" onchange="updateForecast()">
+                        <option value="linear">Linear Regression</option>
+                        <option value="exponential" selected>Exponential Growth</option>
+                        <option value="moving">Moving Average</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <!-- Revenue Forecast -->
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue Forecast</h3>
+                        <div class="forecast-accuracy">
+                            <span class="accuracy-label">Accuracy:</span>
+                            <span class="accuracy-value" id="forecastAccuracy">94.5%</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Summary -->
+            <div class="forecast-summary">
+                <div class="summary-card">
+                    <span class="summary-label">Predicted Revenue</span>
+                    <span class="summary-value" id="predictedRevenue">$1,250,000</span>
+                    <span class="summary-change up">+15.3% vs last period</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Confidence Interval</span>
+                    <span class="summary-value" id="confidenceInterval">±5.2%</span>
+                    <span class="summary-sub">90% confidence</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Predicted Customers</span>
+                    <span class="summary-value" id="predictedCustomers">245</span>
+                    <span class="summary-change up">+22 new</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Seasonal Factor</span>
+                    <span class="summary-value" id="seasonalFactor">1.24</span>
+                    <span class="summary-sub">High season</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Date Range Modal -->
+    <div class="modal" id="dateRangeModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">Select Date Range</h3>
+                <button class="modal-close" onclick="closeDateRangeModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDateRangeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="applyDateRange()">Apply</button>
+            </div>
         </div>
     </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
 
     <script src="/js/utils.js"></script>
     <script src="analytics.js"></script>

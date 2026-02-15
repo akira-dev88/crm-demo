@@ -3,47 +3,1012 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM - Admin Module</title>
+    <title>CRM Platform - Admin Module</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-    <nav class="module-nav">
-        <div class="nav-brand">
-            <h2>CRM<span>Tool</span></h2>
-        </div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/modules/auth/">Auth</a>
-            <a href="/modules/customers/">Customers</a>
-            <a href="/modules/sales/">Sales</a>
-            <a href="/modules/analytics/">Analytics</a>
-            <a href="/modules/admin/" class="active">Admin</a>
-        </div>
-        <div class="user-info" id="userInfo">
-            <span id="userName"></span>
-            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9L12 3L21 9V18C21 18.5304 20.7893 19.0391 20.4142 19.4142C20.0391 19.7893 19.5304 20 19 20H5C4.46957 20 3.96086 19.7893 3.58579 19.4142C3.21071 19.0391 3 18.5304 3 18V9Z" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 20V12H15V20" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>CRM Platform</span>
+                </div>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="/modules/customers/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Customers</span>
+                    </a>
+                    <a href="/modules/sales/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="M7 8h10M7 12h10M7 16h6"></path>
+                        </svg>
+                        <span>Sales</span>
+                    </a>
+                    <a href="/modules/analytics/" class="nav-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2"></path>
+                            <circle cx="12" cy="16" r="5"></circle>
+                            <path d="M12 11v5"></path>
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="/modules/admin/" class="nav-link active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                        </svg>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu" id="userMenu">
+                    <span class="user-name" id="userName"></span>
+                    <div class="user-avatar">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="16" fill="#667eea" fill-opacity="0.1"/>
+                            <path d="M16 16C18.7614 16 21 13.7614 21 11C21 8.23858 18.7614 6 16 6C13.2386 6 11 8.23858 11 11C11 13.7614 13.2386 16 16 16Z" fill="#667eea"/>
+                            <path d="M24 24V22C24 19.2386 21.7614 17 19 17H13C10.2386 17 8 19.2386 8 22V24" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                            </svg>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="logout()" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <div class="dashboard-container">
-        <div class="module-header">
-            <h1>Admin Module</h1>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-left">
+                <h1 class="page-title">Admin Dashboard</h1>
+                <p class="page-subtitle">System administration and configuration</p>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="openUserModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add User
+                </button>
+                <button class="btn btn-secondary" onclick="exportSystemLogs()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export Logs
+                </button>
+            </div>
         </div>
 
-        <div class="coming-soon">
-            <div class="coming-soon-icon">⚙️</div>
-            <h2>Admin Module Coming Soon</h2>
-            <p>This module is under development. Check back later for admin features including:</p>
-            <ul>
-                <li>User management</li>
-                <li>Role-based permissions</li>
-                <li>System settings</li>
-                <li>Audit logs</li>
-                <li>Data backup & restore</li>
-            </ul>
+        <!-- System Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Users</span>
+                    <span class="stat-value" id="totalUsers">0</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+12%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Active Sessions</span>
+                    <span class="stat-value" id="activeSessions">0</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+5%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">System Uptime</span>
+                    <span class="stat-value" id="systemUptime">99.9%</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+0.1%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">API Requests</span>
+                    <span class="stat-value" id="apiRequests">12.5k</span>
+                </div>
+                <div class="stat-trend up">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                    <span>+23%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('users')" id="usersTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                User Management
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('roles')" id="rolesTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                Roles & Permissions
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('audit')" id="auditTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Audit Logs
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('settings')" id="settingsTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                </svg>
+                System Settings
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('backup')" id="backupTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Backup & Restore
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('system')" id="systemTab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
+                    <line x1="8" y1="2" x2="8" y2="22"></line>
+                    <line x1="16" y1="2" x2="16" y2="22"></line>
+                    <line x1="2" y1="8" x2="22" y2="8"></line>
+                    <line x1="2" y1="16" x2="22" y2="16"></line>
+                </svg>
+                System Health
+            </button>
+        </div>
+
+        <!-- User Management Tab -->
+        <div id="usersTab" class="tab-content active">
+            <div class="list-header">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="userSearch" class="search-input" placeholder="Search users by name or email...">
+                </div>
+                <div class="filter-group">
+                    <select id="roleFilter" class="filter-select">
+                        <option value="">All Roles</option>
+                        <option value="admin">Admin</option>
+                        <option value="manager">Manager</option>
+                        <option value="user">User</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th width="40">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="selectAll" onchange="toggleAllUsers()">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Active</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Loading users...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Roles & Permissions Tab -->
+        <div id="rolesTab" class="tab-content">
+            <div class="roles-header">
+                <h3 class="section-title">Role Management</h3>
+                <button class="btn btn-primary btn-sm" onclick="openRoleModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Create Role
+                </button>
+            </div>
+
+            <div class="roles-grid" id="rolesGrid">
+                <!-- Roles will be populated by JavaScript -->
+            </div>
+
+            <h3 class="section-title" style="margin-top: var(--spacing-xl);">Permission Matrix</h3>
+            <div class="table-container">
+                <table class="permissions-table">
+                    <thead>
+                        <tr>
+                            <th>Module</th>
+                            <th>Permission</th>
+                            <th>Admin</th>
+                            <th>Manager</th>
+                            <th>User</th>
+                            <th>Viewer</th>
+                        </tr>
+                    </thead>
+                    <tbody id="permissionsTableBody">
+                        <!-- Permissions will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Audit Logs Tab -->
+        <div id="auditTab" class="tab-content">
+            <div class="audit-filters">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="auditSearch" class="search-input" placeholder="Search audit logs...">
+                </div>
+                <div class="filter-group">
+                    <select id="auditActionFilter" class="filter-select">
+                        <option value="">All Actions</option>
+                        <option value="create">Create</option>
+                        <option value="update">Update</option>
+                        <option value="delete">Delete</option>
+                        <option value="login">Login</option>
+                        <option value="logout">Logout</option>
+                        <option value="export">Export</option>
+                    </select>
+                    <select id="auditUserFilter" class="filter-select">
+                        <option value="">All Users</option>
+                    </select>
+                    <input type="date" id="auditDateFrom" class="filter-select" placeholder="From">
+                    <input type="date" id="auditDateTo" class="filter-select" placeholder="To">
+                </div>
+            </div>
+
+            <div class="audit-timeline" id="auditTimeline">
+                <!-- Audit logs will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- System Settings Tab -->
+        <div id="settingsTab" class="tab-content">
+            <form id="settingsForm" onsubmit="event.preventDefault(); saveSettings();">
+                <div class="settings-grid">
+                    <!-- General Settings -->
+                    <div class="settings-card">
+                        <h4 class="settings-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.09.1A10 10 0 0 0 12 18a10 10 0 0 0 6.3-2.23l.1-.1z"></path>
+                            </svg>
+                            General Settings
+                        </h4>
+                        <div class="form-group">
+                            <label for="companyName">Company Name</label>
+                            <input type="text" id="companyName" value="CRM Platform">
+                        </div>
+                        <div class="form-group">
+                            <label for="systemEmail">System Email</label>
+                            <input type="email" id="systemEmail" value="admin@crmplatform.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="timezone">Timezone</label>
+                            <select id="timezone">
+                                <option value="UTC">UTC</option>
+                                <option value="EST">Eastern Time</option>
+                                <option value="PST">Pacific Time</option>
+                                <option value="GMT">Greenwich Mean Time</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateFormat">Date Format</label>
+                            <select id="dateFormat">
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="settings-card">
+                        <h4 class="settings-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            Security Settings
+                        </h4>
+                        <div class="form-group">
+                            <label for="passwordPolicy">Password Policy</label>
+                            <select id="passwordPolicy">
+                                <option value="low">Low (6+ characters)</option>
+                                <option value="medium">Medium (8+ chars, mixed case)</option>
+                                <option value="high">High (10+ chars, special chars)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sessionTimeout">Session Timeout (minutes)</label>
+                            <input type="number" id="sessionTimeout" value="30" min="5" max="480">
+                        </div>
+                        <div class="form-group">
+                            <label for="maxLoginAttempts">Max Login Attempts</label>
+                            <input type="number" id="maxLoginAttempts" value="5" min="3" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="twoFactorAuth">
+                                <span class="checkmark"></span>
+                                <span>Enable Two-Factor Authentication</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Email Settings -->
+                    <div class="settings-card">
+                        <h4 class="settings-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            Email Settings
+                        </h4>
+                        <div class="form-group">
+                            <label for="smtpHost">SMTP Host</label>
+                            <input type="text" id="smtpHost" value="smtp.gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="smtpPort">SMTP Port</label>
+                            <input type="number" id="smtpPort" value="587">
+                        </div>
+                        <div class="form-group">
+                            <label for="smtpUsername">SMTP Username</label>
+                            <input type="text" id="smtpUsername">
+                        </div>
+                        <div class="form-group">
+                            <label for="smtpPassword">SMTP Password</label>
+                            <input type="password" id="smtpPassword">
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="settings-card">
+                        <h4 class="settings-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            Notification Settings
+                        </h4>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="checkmark"></span>
+                                <span>Email Notifications</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="slackNotifications">
+                                <span class="checkmark"></span>
+                                <span>Slack Integration</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="notificationEmail">Notification Email</label>
+                            <input type="email" id="notificationEmail" value="alerts@crmplatform.com">
+                        </div>
+                    </div>
+
+                    <!-- Data Retention -->
+                    <div class="settings-card">
+                        <h4 class="settings-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Data Retention
+                        </h4>
+                        <div class="form-group">
+                            <label for="auditLogRetention">Audit Log Retention (days)</label>
+                            <input type="number" id="auditLogRetention" value="90">
+                        </div>
+                        <div class="form-group">
+                            <label for="sessionHistoryRetention">Session History (days)</label>
+                            <input type="number" id="sessionHistoryRetention" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="backupRetention">Backup Retention (days)</label>
+                            <input type="number" id="backupRetention" value="30">
+                        </div>
+                    </div>
+
+                    <!-- API Settings -->
+                    <div class="settings-card">
+                        <h4 class="settings-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 7h-4.5A2.5 2.5 0 0 1 13 4.5V3"></path>
+                                <path d="M20 21h-4.5A2.5 2.5 0 0 1 13 18.5V17"></path>
+                                <path d="M4 7h4.5A2.5 2.5 0 0 0 11 4.5V3"></path>
+                                <path d="M4 21h4.5A2.5 2.5 0 0 0 11 18.5V17"></path>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            API Settings
+                        </h4>
+                        <div class="form-group">
+                            <label for="apiRateLimit">API Rate Limit (requests/minute)</label>
+                            <input type="number" id="apiRateLimit" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="apiLogging" checked>
+                                <span class="checkmark"></span>
+                                <span>Enable API Logging</span>
+                            </label>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="generateApiKey()">
+                            Generate New API Key
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn btn-secondary" onclick="resetSettings()">Reset to Default</button>
+                    <button class="btn btn-primary" type="submit">Save Settings</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Backup & Restore Tab -->
+        <div id="backupTab" class="tab-content">
+            <div class="backup-grid">
+                <!-- Manual Backup -->
+                <div class="backup-card">
+                    <div class="backup-icon blue">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="backup-title">Manual Backup</h4>
+                    <p class="backup-description">Create a manual backup of your entire system data</p>
+                    <button class="btn btn-primary" onclick="createBackup()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Create Backup Now
+                    </button>
+                </div>
+
+                <!-- Scheduled Backup -->
+                <div class="backup-card">
+                    <div class="backup-icon green">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h4 class="backup-title">Scheduled Backup</h4>
+                    <p class="backup-description">Configure automatic backups</p>
+                    <div class="form-group">
+                        <label for="backupFrequency">Frequency</label>
+                        <select id="backupFrequency">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="backupTime">Time (UTC)</label>
+                        <input type="time" id="backupTime" value="02:00">
+                    </div>
+                    <button class="btn btn-secondary" onclick="saveBackupSchedule()">Save Schedule</button>
+                </div>
+
+                <!-- Restore -->
+                <div class="backup-card">
+                    <div class="backup-icon orange">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12h4l3-3 3 3 3-3 3 3 4-4"></path>
+                            <path d="M3 12v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path>
+                        </svg>
+                    </div>
+                    <h4 class="backup-title">Restore from Backup</h4>
+                    <p class="backup-description">Restore system from a previous backup</p>
+                    <select class="filter-select" id="backupList" style="margin-bottom: var(--spacing-md);">
+                        <option value="">Select backup to restore</option>
+                    </select>
+                    <button class="btn btn-danger" onclick="restoreBackup()">Restore Selected Backup</button>
+                </div>
+
+                <!-- Backup History -->
+                <div class="backup-card full-width">
+                    <h4 class="backup-title">Backup History</h4>
+                    <div class="table-container">
+                        <table class="backup-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Size</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="backupHistoryBody">
+                                <!-- Backup history will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Health Tab -->
+        <div id="systemTab" class="tab-content">
+            <div class="health-grid">
+                <!-- System Status -->
+                <div class="health-card">
+                    <h4 class="health-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v4M12 16h.01"></path>
+                        </svg>
+                        System Status
+                    </h4>
+                    <div class="health-status">
+                        <span class="status-indicator success"></span>
+                        <span class="status-text">All Systems Operational</span>
+                    </div>
+                    <div class="health-metrics">
+                        <div class="metric">
+                            <span class="metric-label">CPU Usage</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 45%"></div>
+                            </div>
+                            <span class="metric-value">45%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Memory Usage</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 62%"></div>
+                            </div>
+                            <span class="metric-value">62%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Disk Usage</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 78%"></div>
+                            </div>
+                            <span class="metric-value">78%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Status -->
+                <div class="health-card">
+                    <h4 class="health-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                        Database Status
+                    </h4>
+                    <div class="db-info">
+                        <div class="db-row">
+                            <span>Connections:</span>
+                            <strong>12 active</strong>
+                        </div>
+                        <div class="db-row">
+                            <span>Query Time:</span>
+                            <strong>45ms avg</strong>
+                        </div>
+                        <div class="db-row">
+                            <span>Size:</span>
+                            <strong>2.4 GB</strong>
+                        </div>
+                        <div class="db-row">
+                            <span>Last Backup:</span>
+                            <strong>2 hours ago</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Status -->
+                <div class="health-card">
+                    <h4 class="health-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        Service Status
+                    </h4>
+                    <div class="services-list" id="servicesList">
+                        <!-- Services will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Recent Alerts -->
+                <div class="health-card">
+                    <h4 class="health-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        Recent Alerts
+                    </h4>
+                    <div class="alerts-list" id="alertsList">
+                        <!-- Alerts will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Logs -->
+            <div class="logs-section">
+                <h3 class="section-title">System Logs</h3>
+                <div class="logs-toolbar">
+                    <select id="logLevel" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="error">Error</option>
+                        <option value="warning">Warning</option>
+                        <option value="info">Info</option>
+                        <option value="debug">Debug</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" onclick="refreshLogs()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 4v6h-6"></path>
+                            <path d="M1 20v-6h6"></path>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+                <div class="logs-container" id="logsContainer">
+                    <!-- Logs will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title" id="userModalTitle">Add New User</h3>
+                <button class="modal-close" onclick="closeUserModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="userForm" onsubmit="event.preventDefault(); saveUser();">
+                <input type="hidden" id="userId">
+                
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h4 class="section-title">Personal Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="userName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email <span class="required">*</span></label>
+                                <input type="email" id="userEmail" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Account Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userRole">Role</label>
+                                <select id="userRole">
+                                    <option value="admin">Admin</option>
+                                    <option value="manager">Manager</option>
+                                    <option value="user">User</option>
+                                    <option value="viewer">Viewer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="userStatus">Status</label>
+                                <select id="userStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userPassword">Password</label>
+                                <input type="password" id="userPassword">
+                                <small class="form-hint">Leave blank to keep current password</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="userDepartment">Department</label>
+                                <input type="text" id="userDepartment">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Permissions</h4>
+                        <div class="permissions-grid">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="permCustomers" checked>
+                                <span class="checkmark"></span>
+                                <span>Customer Management</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="permSales" checked>
+                                <span class="checkmark"></span>
+                                <span>Sales Management</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="permAnalytics" checked>
+                                <span class="checkmark"></span>
+                                <span>Analytics</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="permAdmin">
+                                <span class="checkmark"></span>
+                                <span>Admin Access</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="permExport" checked>
+                                <span class="checkmark"></span>
+                                <span>Export Data</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="permImport" checked>
+                                <span class="checkmark"></span>
+                                <span>Import Data</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Notifications</h4>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="checkmark"></span>
+                                <span>Send email notifications</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="welcomeEmail" checked>
+                                <span class="checkmark"></span>
+                                <span>Send welcome email</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeUserModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveUser()" id="saveUserBtn">Save User</button>
+            </div>
         </div>
     </div>
+
+    <!-- Role Modal -->
+    <div class="modal" id="roleModal">
+        <div class="modal-content modal-md">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Role</h3>
+                <button class="modal-close" onclick="closeRoleModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="roleForm" onsubmit="event.preventDefault(); saveRole();">
+                <div class="form-group">
+                    <label for="roleName">Role Name <span class="required">*</span></label>
+                    <input type="text" id="roleName" required>
+                </div>
+                <div class="form-group">
+                    <label for="roleDescription">Description</label>
+                    <textarea id="roleDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Permissions</label>
+                    <div class="permissions-grid">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rolePermCustomers">
+                            <span class="checkmark"></span>
+                            <span>Customer Management</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rolePermSales">
+                            <span class="checkmark"></span>
+                            <span>Sales Management</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rolePermAnalytics">
+                            <span class="checkmark"></span>
+                            <span>Analytics</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rolePermAdmin">
+                            <span class="checkmark"></span>
+                            <span>Admin Access</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRoleModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveRole()">Save Role</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e53e3e" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+                <p class="delete-message">Are you sure you want to delete this user?</p>
+                <p class="delete-warning">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
 
     <script src="/js/utils.js"></script>
     <script src="admin.js"></script>

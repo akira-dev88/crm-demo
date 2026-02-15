@@ -1,58 +1,600 @@
-.module-header {
+/* Analytics Module - Production Ready Styles */
+
+/* KPI Cards */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
     margin-bottom: 30px;
 }
 
-.module-header h1 {
-    color: #333;
-    font-size: 2rem;
-}
-
-.coming-soon {
-    text-align: center;
-    padding: 60px 20px;
-    background: #f7fafc;
-    border-radius: 10px;
-}
-
-.coming-soon-icon {
-    font-size: 5rem;
-    margin-bottom: 20px;
-    animation: pulse 2s infinite;
-}
-
-.coming-soon h2 {
-    color: #333;
-    margin-bottom: 15px;
-    font-size: 2rem;
-}
-
-.coming-soon p {
-    color: #666;
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-}
-
-.coming-soon ul {
-    list-style: none;
-    padding: 0;
-    max-width: 400px;
-    margin: 0 auto;
-}
-
-.coming-soon li {
-    padding: 10px;
-    margin: 5px 0;
+.kpi-card {
     background: white;
-    border-radius: 5px;
-    color: #667eea;
-    font-weight: 500;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
 }
 
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.kpi-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kpi-icon.revenue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.kpi-icon.customers {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.kpi-icon.conversion {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.kpi-icon.satisfaction {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.kpi-content {
+    flex: 1;
+}
+
+.kpi-label {
+    display: block;
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.kpi-value {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.kpi-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.kpi-trend.up {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.kpi-trend.down {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Date Range Picker */
+.date-range-picker {
+    display: flex;
+    gap: 4px;
+    background: #f3f4f6;
+    padding: 4px;
+    border-radius: 10px;
+    margin-right: 16px;
+}
+
+.date-range-btn {
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.date-range-btn:hover {
+    background: rgba(255, 255, 255, 0.7);
+    color: #374151;
+}
+
+.date-range-btn.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.date-range-btn.custom {
+    background: white;
+    color: #667eea;
+}
+
+/* Analytics Tabs */
+.analytics-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+    overflow-x: auto;
+}
+
+.analytics-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.analytics-tab:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.analytics-tab.active {
+    background: #667eea;
+    color: white;
+}
+
+.analytics-tab.active svg {
+    stroke: white;
+}
+
+/* Charts Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.chart-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card.full-width {
+    grid-column: span 2;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.chart-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.chart-select {
+    padding: 6px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #374151;
+    background: white;
+}
+
+.chart-action-btn {
+    padding: 6px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.2s ease;
+}
+
+.chart-action-btn:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Activity Timeline */
+.activity-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.activity-timeline {
+    margin-top: 20px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+    animation: slideIn 0.3s ease;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.timeline-icon.success {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.timeline-icon.warning {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.timeline-icon.info {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.timeline-title {
+    font-weight: 600;
+    color: #111827;
+}
+
+.timeline-time {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.timeline-description {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.timeline-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.timeline-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Performance Tables */
+.performance-section,
+.customers-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.performance-table,
+.customers-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+.performance-table th,
+.customers-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: #f9fafb;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.performance-table td,
+.customers-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #374151;
+}
+
+.performance-table tbody tr:hover,
+.customers-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100px;
+    height: 6px;
+    background: #f3f4f6;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #10b981;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Forecast Controls */
+.forecast-controls {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 12px;
+}
+
+.forecast-period,
+.forecast-model {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.forecast-period label,
+.forecast-model label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.forecast-period select,
+.forecast-model select {
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+/* Forecast Accuracy */
+.forecast-accuracy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: #f3f4f6;
+    border-radius: 20px;
+}
+
+.accuracy-label {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.accuracy-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #10b981;
+}
+
+/* Forecast Summary */
+.forecast-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.summary-label {
+    display: block;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.summary-change {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.summary-change.up {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.summary-change.down {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.summary-sub {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* Loading State */
+.loading-state {
+    text-align: center;
+    padding: 40px;
+    color: #6b7280;
+}
+
+.loading-state .spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f4f6;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
-    50% {
-        transform: scale(1.1);
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-card.full-width {
+        grid-column: span 1;
+    }
+    
+    .forecast-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .date-range-picker {
+        flex-wrap: wrap;
+    }
+    
+    .analytics-tabs {
+        flex-wrap: nowrap;
+    }
+    
+    .forecast-controls {
+        flex-direction: column;
+    }
+    
+    .forecast-period,
+    .forecast-model {
+        width: 100%;
+    }
+    
+    .forecast-period select,
+    .forecast-model select {
+        flex: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .forecast-summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
     }
 }

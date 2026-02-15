@@ -4,71 +4,579 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM Tool - Home</title>
+    <title>CRM Platform - Enterprise Customer Relationship Management</title>
+    <meta name="description"
+        content="Complete CRM solution for modern businesses. Manage customers, sales, and analytics in one place.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Homepage Specific Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --background-light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .landing-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .landing-nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-brand h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand span {
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links .btn {
+            padding: 0.625rem 1.25rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .nav-links .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .nav-links .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid #e2e8f0;
+        }
+
+        .nav-links .btn-secondary:hover {
+            background: var(--background-light);
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .landing-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 6rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0 L60 30 L30 60 L0 30 Z" fill="rgba(255,255,255,0.03)"/></svg>');
+            opacity: 0.1;
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0) translateY(0);
+            }
+
+            to {
+                transform: translateX(50px) translateY(50px);
+            }
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-buttons .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .header-buttons .btn-large:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: var(--background-light);
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .features>p {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: gap 0.2s ease;
+        }
+
+        .feature-link:hover {
+            gap: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        .landing-footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 5%;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .landing-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .header-content p {
+                font-size: 1.125rem;
+            }
+
+            .features {
+                padding: 4rem 1rem;
+            }
+
+            .features h2 {
+                font-size: 2rem;
+            }
+
+            .feature-grid {
+                gap: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .nav-links .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .feature-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .feature-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .feature-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        /* Optional: button styling (keeps your existing grid/card styles intact) */
+        .feature-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .6rem .9rem;
+            border-radius: .6rem;
+            border: 1px solid currentColor;
+            text-decoration: none;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .feature-btn svg {
+            flex: 0 0 auto;
+        }
+    </style>
 </head>
 
 <body>
     <div class="landing-container">
+        <!-- Navigation -->
         <nav class="landing-nav">
             <div class="nav-brand">
-                <h1>CRM<span>Tool</span></h1>
+                <h1>CRM<span>Platform</span></h1>
             </div>
             <div class="nav-links">
-                <a href="/modules/auth/" class="btn btn-primary">Login</a>
-                <a href="/modules/auth/?tab=register" class="btn btn-secondary">Register</a>
+                <a href="/modules/auth/" class="btn btn-primary">Sign In</a>
+                <a href="/modules/auth/?tab=register" class="btn btn-secondary">Create Account</a>
             </div>
         </nav>
 
-        <header class="landing-header">
-            <div class="header-content">
-                <h1>Complete CRM Solution</h1>
-                <p>Manage your customers, sales, and analytics all in one place</p>
-                <div class="header-buttons">
-                    <a href="/modules/auth/" class="btn btn-primary btn-large">Get Started</a>
-                </div>
-            </div>
-        </header>
-
+        <!-- Features Section -->
         <section class="features">
-            <h2>Our Modules</h2>
             <div class="feature-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">🔐</div>
-                    <h3>Authentication</h3>
-                    <p>Secure login and registration system</p>
-                    <a href="/modules/auth/" class="feature-link">Access Module →</a>
+                    <div class="feature-icon" aria-hidden="true">
+                        <!-- Lock SVG -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                            <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                        </svg>
+                    </div>
+                    <h3>Secure Authentication</h3>
+                    <p>Enterprise-grade security with multi-factor authentication and role-based access control.</p>
+                    <a href="/modules/auth/" class="feature-btn" role="button"
+                        aria-label="Go to Secure Authentication module">
+                        <span>Open</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 12L10 8L6 4" />
+                        </svg>
+                    </a>
                 </div>
+
                 <div class="feature-card">
-                    <div class="feature-icon">👥</div>
+                    <div class="feature-icon" aria-hidden="true">
+                        <!-- Users SVG -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
                     <h3>Customer Management</h3>
-                    <p>Manage your customer database efficiently</p>
-                    <a href="/modules/customers/" class="feature-link">Access Module →</a>
+                    <p>Centralized customer database with advanced segmentation and interaction tracking.</p>
+                    <a href="/modules/customers/" class="feature-btn" role="button"
+                        aria-label="Go to Customer Management module">
+                        <span>Open</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 12L10 8L6 4" />
+                        </svg>
+                    </a>
                 </div>
+
                 <div class="feature-card">
-                    <div class="feature-icon">💰</div>
-                    <h3>Sales Management</h3>
-                    <p>Track sales and manage opportunities</p>
-                    <a href="/modules/sales/" class="feature-link">Access Module →</a>
+                    <div class="feature-icon" aria-hidden="true">
+                        <!-- Dollar/Tag SVG -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.59 13.41 11 3H4v7l10.41 9.59a2 2 0 0 0 2.83 0l3.35-3.35a2 2 0 0 0 0-2.83Z">
+                            </path>
+                            <path d="M7 7h.01"></path>
+                            <path d="M12 9v6"></path>
+                            <path
+                                d="M9.8 13a2.2 2.2 0 0 0 4.4 0c0-1.2-1.1-1.7-2.2-2-1.1-.3-2.2-.8-2.2-2a2.2 2.2 0 0 1 4.4 0">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3>Sales Pipeline</h3>
+                    <p>Visual pipeline management with deal tracking, quotes, and invoice generation.</p>
+                    <a href="/modules/sales/" class="feature-btn" role="button"
+                        aria-label="Go to Sales Pipeline module">
+                        <span>Open</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 12L10 8L6 4" />
+                        </svg>
+                    </a>
                 </div>
+
                 <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Analytics</h3>
-                    <p>View reports and analyze data</p>
-                    <a href="/modules/analytics/" class="feature-link">Access Module →</a>
+                    <div class="feature-icon" aria-hidden="true">
+                        <!-- Chart SVG -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"></path>
+                            <path d="M7 14v4"></path>
+                            <path d="M12 10v8"></path>
+                            <path d="M17 6v12"></path>
+                        </svg>
+                    </div>
+                    <h3>Analytics &amp; Reports</h3>
+                    <p>Real-time dashboards and custom reports to track KPIs and business performance.</p>
+                    <a href="/modules/analytics/" class="feature-btn" role="button"
+                        aria-label="Go to Analytics & Reports module">
+                        <span>Open</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 12L10 8L6 4" />
+                        </svg>
+                    </a>
                 </div>
+
                 <div class="feature-card">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Admin</h3>
-                    <p>System configuration and user management</p>
-                    <a href="/modules/admin/" class="feature-link">Access Module →</a>
+                    <div class="feature-icon" aria-hidden="true">
+                        <!-- Settings/Cog SVG -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path>
+                            <path
+                                d="M19.4 15a7.8 7.8 0 0 0 .1-2l2-1.5-2-3.5-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3h-6l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 .1 2l-2 1.5 2 3.5 2.4-1a7.6 7.6 0 0 0 1.7 1L9 21h6l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3>Admin Control</h3>
+                    <p>Complete system administration with user management, audit logs, and configuration.</p>
+                    <a href="/modules/admin/" class="feature-btn" role="button" aria-label="Go to Admin Control module">
+                        <span>Open</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 12L10 8L6 4" />
+                        </svg>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <footer class="landing-footer">
-            <p>&copy; 2024 CRM Tool. All rights reserved.</p>
-        </footer>
+
     </div>
 
     <script src="/js/utils.js"></script>
