@@ -107,6 +107,20 @@
       "createdAt": "2024-01-10T09:15:00.000Z",
       "createdBy": "admin123",
       "lastContact": "2024-01-19T11:00:00.000Z"
+    },
+    {
+      "id": "mlnqncngngthu1rwsfj",
+      "name": "John",
+      "email": "john@email.com",
+      "phone": "9876543210",
+      "company": "abc company",
+      "address": "3rd street abc company, xyz-0001",
+      "status": "active",
+      "type": "regular",
+      "notes": "new customer",
+      "createdAt": "2026-02-15T12:45:20.716Z",
+      "createdBy": "admin123",
+      "lastContact": "2026-02-15T12:45:20.716Z"
     }
   ],
   "opportunities": [],
@@ -124,7 +138,7 @@
     "name": "Admin User",
     "email": "admin@crm.com",
     "role": "admin",
-    "loginTime": "2026-02-15T07:51:45.040Z"
+    "loginTime": "2026-02-15T12:43:24.529Z"
   },
   "sessions": [
     {
@@ -148,6 +162,11 @@
       "userId": "admin123",
       "loginTime": "2026-02-15T07:51:45.040Z",
       "sessionId": "mlng5sb4nczm4v5obgq"
+    },
+    {
+      "userId": "admin123",
+      "loginTime": "2026-02-15T12:43:24.529Z",
+      "sessionId": "mlnqkv014cdfxt95pv4"
     }
   ]
 }
